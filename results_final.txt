@@ -1,0 +1,228 @@
+1. 10-block Instances
+
+    INSTANCE 1
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+    | Algorithm        | Plan Len  | Nodes     | Time (ms) | Trials | States Visited| Result   |
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+    | A* (h_max)       | 8         | 2,744,116 | 516,966   | -      | -             | Success  |
+    | A* (h_ff)        | 8         | 366       | 43        | -      | -             | Success  |
+    | h_ff (relaxed)   | 12        | -         | 0.32      | -      | -             | Success  |
+    | LRTA* (h_max)    | -         | -         | -         | 5      | ~101          | Failed   |
+    | LRTA* (h_ff)     | 8         | -         | -         | 1      | 9             | Success  |
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+
+    INSTANCE 2
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+    | Algorithm        | Plan Len  | Nodes     | Time (ms) | Trials | States Visited| Result   |
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+    | A* (h_max)       | 8         | 1,443,351 | 257,030   | -      | -             | Success  |
+    | A* (h_ff)        | 8         | 323       | 49        | -      | -             | Success  |
+    | h_ff (relaxed)   | 13        | -         | 0.26      | -      | -             | Success  |
+    | LRTA* (h_max)    | -         | -         | -         | 5      | ~97           | Failed   |
+    | LRTA* (h_ff)     | 8         | -         | -         | 1      | 9             | Success  |
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+
+    INSTANCE 3
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+    | Algorithm        | Plan Len  | Nodes     | Time (ms) | Trials | States Visited| Result   |
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+    | A* (h_max)       | 9         | 7,570,817 | 1,534,328 | -      | -             | Success  |
+    | A* (h_ff)        | 10        | 2,855     | 447       | -      | -             | Success  |
+    | h_ff (relaxed)   | 11        | -         | 0.16      | -      | -             | Success  |
+    | LRTA* (h_max)    | -         | -         | -         | 5      | ~101          | Failed   |
+    | LRTA* (h_ff)     | 15        | -         | -         | 1      | 16            | Success  |
+    +------------------+-----------+-----------+-----------+--------+---------------+----------+
+
+2. 25-block Instances
+
+We tried to run instances with 25-blocks several times. However, no solutions were found in 15 minutes.
+
+
+4. 50-block Instances
+
+There was no solution with 50-blocks under 15 minutes.
+
+3. Comparison of (A* with h_max) and (A* with h_ff)
+
+The next experiment has been done to compare the average elapsed time of A* with h_max and A* with hff.
+10 instances were used with 3-8 blocks. 
+
+
+
+============================================================
+3 BLOCKS
+============================================================
+Instance  1 | h_max:       0.33 ms | h_ff:     0.01 ms
+Instance  2 | h_max:       0.01 ms | h_ff:     0.00 ms
+Instance  3 | h_max:       0.00 ms | h_ff:     0.00 ms
+Instance  4 | h_max:       0.06 ms | h_ff:     0.08 ms
+Instance  5 | h_max:       0.04 ms | h_ff:     0.06 ms
+Instance  6 | h_max:       0.00 ms | h_ff:     0.00 ms
+Instance  7 | h_max:       0.00 ms | h_ff:     0.00 ms
+Instance  8 | h_max:       0.04 ms | h_ff:     0.06 ms
+Instance  9 | h_max:       0.00 ms | h_ff:     0.00 ms
+Instance 10 | h_max:       0.00 ms | h_ff:     0.00 ms
+
+Average:
+A* (h_max): 0.05 ms
+A* (h_ff):  0.02 ms
+
+============================================================
+4 BLOCKS
+============================================================
+Instance  1 | h_max:       0.46 ms | h_ff:     0.43 ms
+Instance  2 | h_max:       0.25 ms | h_ff:     0.19 ms
+Instance  3 | h_max:       0.24 ms | h_ff:     0.19 ms
+Instance  4 | h_max:       0.06 ms | h_ff:     0.09 ms
+Instance  5 | h_max:       0.12 ms | h_ff:     0.18 ms
+Instance  6 | h_max:       0.11 ms | h_ff:     0.17 ms
+Instance  7 | h_max:       0.21 ms | h_ff:     0.32 ms
+Instance  8 | h_max:       0.11 ms | h_ff:     0.17 ms
+Instance  9 | h_max:       0.40 ms | h_ff:     0.38 ms
+Instance 10 | h_max:       0.26 ms | h_ff:     0.33 ms
+
+Average:
+A* (h_max): 0.22 ms
+A* (h_ff):  0.25 ms
+
+============================================================
+5 BLOCKS
+============================================================
+Instance  1 | h_max:       2.48 ms | h_ff:     0.91 ms
+Instance  2 | h_max:       2.37 ms | h_ff:     1.02 ms
+Instance  3 | h_max:       1.36 ms | h_ff:     0.61 ms
+Instance  4 | h_max:       5.04 ms | h_ff:     1.32 ms
+Instance  5 | h_max:       4.68 ms | h_ff:     1.29 ms
+Instance  6 | h_max:       3.21 ms | h_ff:     0.98 ms
+Instance  7 | h_max:       2.98 ms | h_ff:     0.93 ms
+Instance  8 | h_max:       1.29 ms | h_ff:     0.78 ms
+Instance  9 | h_max:       2.96 ms | h_ff:     0.93 ms
+Instance 10 | h_max:       1.19 ms | h_ff:     0.59 ms
+
+Average:
+A* (h_max): 2.76 ms
+A* (h_ff):  0.94 ms
+
+============================================================
+6 BLOCKS
+============================================================
+Instance  1 | h_max:      13.81 ms | h_ff:     1.84 ms
+Instance  2 | h_max:      31.82 ms | h_ff:     4.89 ms
+Instance  3 | h_max:       3.26 ms | h_ff:     1.25 ms
+Instance  4 | h_max:       6.73 ms | h_ff:     1.65 ms
+Instance  5 | h_max:      22.51 ms | h_ff:     1.89 ms
+Instance  6 | h_max:      51.36 ms | h_ff:     3.56 ms
+Instance  7 | h_max:      51.72 ms | h_ff:     3.51 ms
+Instance  8 | h_max:      10.13 ms | h_ff:     1.94 ms
+Instance  9 | h_max:      23.08 ms | h_ff:     4.82 ms
+Instance 10 | h_max:      52.26 ms | h_ff:     4.19 ms
+
+Average:
+A* (h_max): 26.67 ms
+A* (h_ff):  2.95 ms
+
+============================================================
+7 BLOCKS
+============================================================
+Instance  1 | h_max:     481.33 ms | h_ff:    11.85 ms
+Instance  2 | h_max:     597.28 ms | h_ff:    16.41 ms
+Instance  3 | h_max:     419.26 ms | h_ff:     8.71 ms
+Instance  4 | h_max:     111.21 ms | h_ff:     3.33 ms
+Instance  5 | h_max:     846.86 ms | h_ff:    14.92 ms
+Instance  6 | h_max:     685.56 ms | h_ff:    13.42 ms
+Instance  7 | h_max:     690.51 ms | h_ff:     9.33 ms
+Instance  8 | h_max:     213.09 ms | h_ff:     7.60 ms
+Instance  9 | h_max:     849.57 ms | h_ff:    14.37 ms
+Instance 10 | h_max:     205.56 ms | h_ff:     6.86 ms
+
+Average:
+A* (h_max): 510.02 ms
+A* (h_ff):  10.68 ms
+
+============================================================
+8 BLOCKS
+============================================================
+Instance  1 | h_max:     587.07 ms | h_ff:    11.41 ms
+Instance  2 | h_max:    2705.07 ms | h_ff:    23.83 ms
+Instance  3 | h_max:    6438.83 ms | h_ff:    16.14 ms
+Instance  4 | h_max:    7419.80 ms | h_ff:    25.60 ms
+Instance  5 | h_max:    1850.18 ms | h_ff:     8.96 ms
+Instance  6 | h_max:    1581.13 ms | h_ff:     5.91 ms
+Instance  7 | h_max:    6459.55 ms | h_ff:    16.27 ms
+Instance  8 | h_max:    1818.86 ms | h_ff:    30.90 ms
+Instance  9 | h_max:    4309.55 ms | h_ff:    19.55 ms
+Instance 10 | h_max:   10939.22 ms | h_ff:    72.51 ms
+
+Average:
+A* (h_max): 4410.93 ms
+A* (h_ff):  23.11 ms
+
+As it can be seen from the results, for low number of blocks (3-4) h_max performs slightly better while
+with more blocks (5+) h_ff surpasses. Check h_max_vs_hff.py for details.
+
+5. Optimal vs. Relaxed (h_ff) (4 blocks)
+
+The following instances show the results where the relaxed plan has more steps than the optimal ones.
+Check relaxed_vs_optimal.py for details.
+
+============================================================
+Instance: 4-blocks instance 1
+============================================================
+Optimal plan length (A* + h_ff): 3
+Relaxed plan length (h_ff): 4
+
+Step-by-step comparison:
+----------------------------------------
+Step 1
+  Optimal : ('move', 'A', 'table', 'D')
+  Relaxed : ('move', 'D', 'B', 'table')
+
+Step 2
+  Optimal : ('move', 'C', 'A', 'table')
+  Relaxed : ('move', 'C', 'A', 'table')
+
+Step 3
+  Optimal : ('move', 'D', 'B', 'table')
+  Relaxed : ('move', 'A', 'B', 'D')
+
+Relaxed plan exceeded optimal length at step 4
+
+
+
+============================================================
+Instance: 4-blocks instance 2
+============================================================
+Optimal plan length (A* + h_ff): 2
+Relaxed plan length (h_ff): 4
+
+Step-by-step comparison:
+----------------------------------------
+Step 1
+  Optimal : ('move', 'C', 'D', 'B')
+  Relaxed : ('move', 'A', 'B', 'D')
+
+Step 2
+  Optimal : ('move', 'A', 'B', 'table')
+  Relaxed : ('move', 'C', 'D', 'B')
+
+Relaxed plan exceeded optimal length at step 3
+
+
+
+============================================================
+Instance: 4-blocks instance 3
+============================================================
+Optimal plan length (A* + h_ff): 2
+Relaxed plan length (h_ff): 3
+
+Step-by-step comparison:
+----------------------------------------
+Step 1
+  Optimal : ('move', 'A', 'B', 'D')
+  Relaxed : ('move', 'C', 'D', 'B')
+
+Step 2
+  Optimal : ('move', 'C', 'D', 'table')
+  Relaxed : ('move', 'A', 'B', 'D')
+
+Relaxed plan exceeded optimal length at step 3
