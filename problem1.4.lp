@@ -1,3 +1,8 @@
+%* JL: 38/50
+
+See comments below
+*%
+
 % lupASena: Yavuz and Lorenzo.
 
 % Problem 4a: AL System Description for the Block World domain.
@@ -23,9 +28,11 @@
 % putdown(X, B, A) causes clear(X)
 % putdown(X, B, A) causes -clear(B) if B != t
 
+%JL: state constraints are IF conditions, no CAUSE
 % State Constraints:
 % holding(X, A) causes holdingAnyBlock(A)
 % -holdingAnyBlock(A) causes handEmpty(A)
+%JL: above?
 
 % Executability Conditions:
 % impossible pickup(X, B, A) if -clear(X)
@@ -34,6 +41,7 @@
 % impossible putdown(X, B, A) if -holding(X, A)
 % impossible putdown(X, B, A) if -clear(B) where B != t
 
+%JL: there are several other exec conditions missing
 % Concurrent Execution Constraints:
 % impossible pickup(X1, Y1, A), pickup(X2, Y2, A) if X1 != X2
 % (Stating that an arm cannot pick up two different blocks at the same time)
@@ -89,6 +97,7 @@ holds(clear(B), T+1) :- occurs(pickup(X, B, A), T), block(B), arm(A), step(T).
 
 % State constraints - static causal laws
 % Indirect effects
+%JL: you're missing the argument A in holdingAnyBlock
 holds(holdingAnyBlock, T) :- holds(holding(X, A), T), block(X), arm(A), step(T).
 holds(handEmpty(A), T) :- -holds(holdingAnyBlock, T), arm(A), step(T).
 

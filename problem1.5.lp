@@ -1,3 +1,8 @@
+%* JL: 42/50
+
+See comments below
+*%
+
 % lupASena: Yavuz and Lorenzo.
 
 % Problem 5a: AL System Description for the Block World domain.
@@ -46,6 +51,8 @@
 % Constraints on Concurrency:
 % impossible pickup(X, B, A), pickup(Y, C, A) if X != Y
 % (One arm cannot pick up two different blocks)
+
+%JL: in addition to the previous missing constraints, a new constraint is needed: 3 different arms cannot pickup a block
 
 % Problem 5b: Method for translating the extended AL system description into ASP.
 
@@ -317,6 +324,7 @@ holds(above(X,Y), T) :- holds(on(X, Z), T), holds(above(Z, Y), T), block(Z), ste
 
 % Stating that an arm cannot pick up two different blocks at the same time
 :- occurs(pickup(Y, C, A), T), occurs(pickup(X, B, A), T), block(X), block(Y), location(B), location(C), step(T), arm(A), X != Y.
+%JL: this next constraint is good but not listed in your domain description
 :- occurs(putdown(X, B, A), T), occurs(putdown(X, C, A), T), block(X), location(B), location(C), step(T), arm(A), B != C.
 
 % added constraint for a lightblock, only one arm can pick it! because one is enough
