@@ -1,3 +1,16 @@
+%*
+JL: 98/100
+
+You could have tried to find at least  1 example of 25 blocks that could have been solved by some the algorithms.
+
+A bit of work on the applicable actions function could have allow you to run 25 block samples with.
+
+Running more trials after you find the first plan with LRTA* will improve the plan if it's not optimal.
+
+Good work.
+
+*%
+
 1. 10-block Instances
 
     INSTANCE 1
